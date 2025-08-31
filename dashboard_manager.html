@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Manager Dashboard</h3>
+<section class="grid">
+  <div>
+    <h4>Farms</h4>
+    <ul>
+      {% for f in farms %}
+      <li>{{f.name}} — Feed: {{'%.2f' % f.current_feed_kg}} kg — <a href="/reports/fcr/{{f.id}}">FCR Report</a></li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="/farms/create">
+      <h5>Add Farm</h5>
+      <input name="name" placeholder="Farm name" required>
+      <input name="address" placeholder="Address">
+      <button>Add</button>
+    </form>
+  </div>
+  <div>
+    <h4>Warehouses</h4>
+    <ul>
+      {% for w in warehouses %}
+      <li>{{w.name}} ({{w.location}}) — Stock: {{'%.2f' % w.feed_stock_kg}} kg</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div>
+    <h4>Allocate Farm to LS</h4>
+    <form method="post" action="/allocations/create">
+      <select name="farm_id">
+        {% for f in farms %}<option value="{{f.id}}">{{f.name}}</option>{% endfor %}
+      </select>
+      <input name="ls_username" placeholder="ls">
+      <button>Allocate</button>
+    </form>
+  </div>
+  <div>
+    <h4>Move Stock: Warehouse → Farm</h4>
+    <form method="post" action="/stock/move">
+      <input type="date" name="date_str" required>
+      <select name="warehouse_id">
+        {% for w in warehouses %}<option value="{{w.id}}">{{w.name}}</option>{% endfor %}
+      </select>
+      <select name="farm_id">
+        {% for f in farms %}<option value="{{f.id}}">{{f.name}}</option>{% endfor %}
+      </select>
+      <input name="qty_kg" type="number" step="0.01" placeholder="Quantity (kg)" required>
+      <button>Dispatch</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

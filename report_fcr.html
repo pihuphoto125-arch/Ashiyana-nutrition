@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>FCR Report — {{farm.name}}</h3>
+<p>Total feed consumed: <strong>{{'%.2f' % total_consumed}}</strong> kg</p>
+{% if latest_birds %}
+<p>Latest birds: {{latest_birds.birds_count}} — Avg weight: {{latest_birds.avg_weight_kg or 0}} kg</p>
+{% else %}
+<p>No bird records yet.</p>
+{% endif %}
+{% if fcr %}
+<p>FCR: <strong>{{fcr}}</strong></p>
+{% else %}
+<p>FCR unavailable (need bird count and avg weight).</p>
+{% endif %}
+{% endblock %}

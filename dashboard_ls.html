@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Line Supervisor Dashboard</h3>
+{% if farms|length == 0 %}
+<p>No farms allocated yet.</p>
+{% endif %}
+{% for f in farms %}
+  <section class="card">
+    <h4>{{f.name}} — Feed: {{'%.2f' % f.current_feed_kg}} kg</h4>
+    <div class="row">
+      <form method="post" action="/consumption/create">
+        <strong>Daily Consumption</strong><br>
+        <input type="hidden" name="farm_id" value="{{f.id}}">
+        <input type="date" name="date_str" required>
+        <input name="consumed_kg" type="number" step="0.01" placeholder="Consumed kg" required>
+        <input name="note" placeholder="Note">
+        <button>Save</button>
+      </form>
+      <form method="post" action="/birds/create">
+        <strong>Birds Update</strong><br>
+        <input type="hidden" name="farm_id" value="{{f.id}}">
+        <input type="date" name="date_str" required>
+        <input name="birds_count" type="number" placeholder="Birds count" required>
+        <input name="avg_weight_kg" type="number" step="0.001" placeholder="Avg weight (kg)">
+        <input name="mortality" type="number" placeholder="Mortality" value="0">
+        <input name="note" placeholder="Note">
+        <button>Save</button>
+      </form>
+      <a class="btn" href="/reports/fcr/{{f.id}}">View FCR</a>
+    </div>
+  </section>
+{% endfor %}
+{% endblock %}
